@@ -30,6 +30,11 @@ The root application uses ESM-only `got@13`, while `@electron/get@2.0.3`
 requires CommonJS-compatible `got@11`. A scoped resolution keeps those
 dependency trees separate instead of applying a global downgrade.
 
+The Angular project keeps `strict` and `strictTemplates` enabled but mirrors
+the root and Electron `skipLibCheck` setting. This avoids compiling the
+dependency-only `got@11` declaration graph with the legacy TypeScript 4.9
+toolchain without weakening checks on application source.
+
 ## Production Asset Boundary
 
 The recovery build does not publish artifacts and does not require:

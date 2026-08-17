@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const packageJson = JSON.parse(read("package.json"));
 const workflow = read(".github/workflows/build.yml");
+const angularTsConfig = read("src/kc_angular/tsconfig.json");
 
 assert.equal(packageJson.packageManager, "yarn@3.2.4");
 assert.equal(packageJson.resolutions["@electron/get@npm:2.0.3/got"], "11.8.6");
@@ -19,6 +20,7 @@ assert.match(workflow, /CSC_IDENTITY_AUTO_DISCOVERY: "false"/);
 assert.match(workflow, /libcairo2-dev/);
 assert.match(workflow, /brew install cairo/);
 assert.doesNotMatch(workflow, /\byarn (?:publish|publish-all|dist|dist-all)\b/);
+assert.match(angularTsConfig, /"strict": true,\s+"skipLibCheck": true/);
 
 const actionUses = [...workflow.matchAll(/^\s*uses:\s*(\S+)/gm)].map(
   (match) => match[1]
