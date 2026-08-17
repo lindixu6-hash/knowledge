@@ -7,6 +7,7 @@ archived. It does not restart releases or transfer ownership.
 
 - Node.js 18.20.8
 - Corepack with the vendored Yarn 3.2.4 release
+- Python 3.11 for the repository's existing `node-gyp` version
 - macOS 14 and Ubuntu 22.04 build runners
 - Immutable dependency installation from the committed `yarn.lock`
 - Explicit Cairo, Pango, JPEG, GIF, SVG, and `pkg-config` build dependencies
@@ -24,6 +25,10 @@ yarn build
 Apple Silicon does not have a published `canvas@2.11.2` binary for the pinned
 Node.js ABI, so macOS builds compile it from source. Install the same native
 libraries used by CI before running `yarn install`.
+
+The root application uses ESM-only `got@13`, while `@electron/get@2.0.3`
+requires CommonJS-compatible `got@11`. A scoped resolution keeps those
+dependency trees separate instead of applying a global downgrade.
 
 ## Production Asset Boundary
 

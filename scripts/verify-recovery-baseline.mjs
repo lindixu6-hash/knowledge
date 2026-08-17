@@ -8,8 +8,11 @@ const packageJson = JSON.parse(read("package.json"));
 const workflow = read(".github/workflows/build.yml");
 
 assert.equal(packageJson.packageManager, "yarn@3.2.4");
+assert.equal(packageJson.resolutions["@electron/get@npm:2.0.3/got"], "11.8.6");
 assert.equal(read(".nvmrc").trim(), "18.20.8");
 assert.match(workflow, /^permissions:\n  contents: read$/m);
+assert.match(workflow, /python-version: "3.11"/);
+assert.match(workflow, /npm_config_python=/);
 assert.match(workflow, /yarn install --immutable/);
 assert.match(workflow, /yarn build/);
 assert.match(workflow, /CSC_IDENTITY_AUTO_DISCOVERY: "false"/);
