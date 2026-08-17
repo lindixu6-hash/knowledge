@@ -9270,8 +9270,8 @@ __metadata:
     "@types/uuid": ^9.0.6
     async: ^3.2.5
     axios: ^1.6.0
-    ejs: ^3.1.9
     canvas: ^2.11.2
+    ejs: ^3.1.9
     electron-builder: ^24.6.4
     electron-notarize: ^1.2.2
     eslint: ^8.38.0

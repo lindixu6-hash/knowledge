@@ -36,6 +36,7 @@
     "start-windows": "./node_modules/electron/dist/electron.exe . --platform win --arch x64",
     "start-debug": "electron . --inspect=5858",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "verify:recovery": "node scripts/verify-recovery-baseline.mjs",
     "watch-main": "cd src/kc_angular && yarn run watch-main",
     "watch-main-dev": "cd src/kc_angular && yarn run watch-main-dev",
     "watch-electron": "cd src/kc_electron && yarn run watch-electron",
